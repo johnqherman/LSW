@@ -241,7 +241,10 @@ mod tests {
         let mut vendors = render_node_vendors(dir.path());
         vendors.sort();
         assert_eq!(vendors, vec!["0x1002".to_owned(), "0x10de".to_owned()]);
-        assert!(render_node_vendors(&dir.path().join("nope")).is_empty());
+        assert_eq!(
+            render_node_vendors(&dir.path().join("nope")),
+            [] as [String; 0]
+        );
     }
 
     #[test]

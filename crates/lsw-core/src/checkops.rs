@@ -456,7 +456,7 @@ mod tests {
         };
         let mut out = Vec::new();
         missing_deps(&tree, &mut out);
-        assert!(out.is_empty());
+        assert_eq!(out, [] as [String; 0]);
     }
 
     #[test]

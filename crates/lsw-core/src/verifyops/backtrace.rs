@@ -85,8 +85,7 @@ fn prep_remote(project: &Project, target: &std::path::Path) -> Result<Option<Rem
     let identity = cfg.identity_file.as_deref().map(expand_tilde);
     let name = target
         .file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        .map_or_default(|n| n.to_string_lossy().into_owned());
     validate_windows_name(&name)?;
     let is_dump = target
         .extension()

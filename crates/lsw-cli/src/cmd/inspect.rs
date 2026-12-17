@@ -254,10 +254,7 @@ pub(crate) fn size(
         }
         for b in &report.buckets {
             if with_baseline {
-                let growth = b
-                    .growth_percent
-                    .map(|g| format!(" ({g:+.1}%)"))
-                    .unwrap_or_default();
+                let growth = b.growth_percent.map_or_default(|g| format!(" ({g:+.1}%)"));
                 println!(
                     "{:<14} {:>12} {:>6.1}%  {:>12} {:>+10}{growth}",
                     b.name,

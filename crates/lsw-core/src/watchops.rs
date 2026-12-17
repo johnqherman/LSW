@@ -144,7 +144,7 @@ pub fn watch(project: &Project, env: &Environment, opts: WatchOptions) -> Result
 }
 
 fn event_paths(res: notify::Result<notify::Event>) -> Vec<PathBuf> {
-    res.map(|e| e.paths).unwrap_or_default()
+    res.map_or_default(|e| e.paths)
 }
 
 #[cfg(test)]

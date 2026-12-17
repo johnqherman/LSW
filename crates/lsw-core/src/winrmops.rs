@@ -163,12 +163,8 @@ impl Winrm {
             .wait()
             .map_err(|e| Error::io(std::path::PathBuf::from("curl"), e))?;
         write_res.map_err(|e| Error::io(std::path::PathBuf::from("curl"), e))?;
-        let stdout = out_rx
-            .map(lsw_toolchain::Drain::wait_eof)
-            .unwrap_or_default();
-        let stderr = err_rx
-            .map(lsw_toolchain::Drain::wait_eof)
-            .unwrap_or_default();
+        let stdout = out_rx.map_or_default(lsw_toolchain::Drain::wait_eof);
+        let stderr = err_rx.map_or_default(lsw_toolchain::Drain::wait_eof);
         let body = String::from_utf8_lossy(&stdout).into_owned();
         if !status.success() && body.is_empty() {
             return Err(Error::ProbeFailed {
@@ -506,7 +502,7 @@ mod tests {
         let resp = format!("<rsp:Stream Name=\"stderr\" CommandId=\"c1\">{encoded}</rsp:Stream>");
         let mut out = Vec::new();
         collect_streams(&resp, "stdout", &mut out);
-        assert!(out.is_empty());
+        assert_eq!(out, [] as [u8; 0]);
     }
 
     #[test]
@@ -527,7 +523,7 @@ mod tests {
         let resp = "<rsp:Stream Name=\"stdout\" CommandId=\"c1\"></rsp:Stream>";
         let mut out = Vec::new();
         collect_streams(resp, "stdout", &mut out);
-        assert!(out.is_empty());
+        assert_eq!(out, [] as [u8; 0]);
     }
 
     #[test]

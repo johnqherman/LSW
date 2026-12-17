@@ -130,13 +130,17 @@ fn resources_typed<Pe: ImageNtHeaders>(path: &Path, data: &[u8]) -> Result<Resou
 fn decode_text(bytes: &[u8]) -> String {
     if let Some(rest) = bytes.strip_prefix(&[0xFF, 0xFE]) {
         let wide: Vec<u16> = rest
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|c| u16::from_le_bytes([c[0], c[1]]))
             .collect();
         String::from_utf16_lossy(&wide)
     } else if let Some(rest) = bytes.strip_prefix(&[0xFE, 0xFF]) {
         let wide: Vec<u16> = rest
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|c| u16::from_be_bytes([c[0], c[1]]))
             .collect();
         String::from_utf16_lossy(&wide)
@@ -213,7 +217,9 @@ fn read_wstring(bytes: &[u8], offset: usize) -> Option<(String, usize)> {
         }
     }
     let words: Vec<u16> = bytes[offset..end - 2]
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|c| u16::from_le_bytes([c[0], c[1]]))
         .collect();
     Some((String::from_utf16_lossy(&words), end))
@@ -293,7 +299,9 @@ fn parse_string_table(
             let value_end = (value_start + value_chars * 2).min(entry_end);
             if value_start < value_end {
                 let words: Vec<u16> = bytes[value_start..value_end]
-                    .chunks_exact(2)
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
                     .map(|c| u16::from_le_bytes([c[0], c[1]]))
                     .collect();
                 out.insert(key, String::from_utf16_lossy(&words));

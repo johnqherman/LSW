@@ -101,6 +101,6 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         std::fs::write(tmp.path().join("main.c"), b"a").unwrap();
         std::fs::write(tmp.path().join("util.c"), b"b").unwrap();
-        assert!(hazards(tmp.path()).is_empty());
+        assert_eq!(hazards(tmp.path()), [] as [CaseHazard; 0]);
     }
 }

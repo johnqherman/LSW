@@ -809,7 +809,7 @@ mod tests {
             decode_artifact_manifest(legacy),
             vec![PathBuf::from("app.exe"), PathBuf::from("second.exe")]
         );
-        assert!(decode_artifact_manifest(b"").is_empty());
+        assert_eq!(decode_artifact_manifest(b""), [] as [std::path::PathBuf; 0]);
     }
 
     #[test]
@@ -863,7 +863,7 @@ mod tests {
             ]
         );
         assert_eq!(api_defines("win7")[0], "-D_WIN32_WINNT=0x0601");
-        assert!(api_defines("nonsense").is_empty());
+        assert_eq!(api_defines("nonsense"), [] as [String; 0]);
     }
 
     #[test]

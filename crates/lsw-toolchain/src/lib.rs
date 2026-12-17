@@ -347,7 +347,7 @@ mod tests {
         assert_eq!(tc.provider, MINGW_GCC_ID);
         assert!(tc.cc.is_absolute());
         assert!(tc.cc.ends_with("x86_64-w64-mingw32-gcc"));
-        assert!(tc.c_flags.is_empty());
+        assert_eq!(tc.c_flags, [] as [String; 0]);
         assert_eq!(tc.link_flags, vec!["-static"]);
         assert_ne!(tc.version, "unknown");
 

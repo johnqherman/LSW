@@ -35,8 +35,7 @@ pub(crate) fn verify(
             let reason = r
                 .exit_code
                 .and_then(lsw_core::verifyops::crash_reason)
-                .map(|w| format!("  ({w})"))
-                .unwrap_or_default();
+                .map_or_default(|w| format!("  ({w})"));
             println!("  {:<24} exit {:?}{reason}", r.artifact, r.exit_code);
             if let Some(dump) = &r.dump {
                 println!("      crash dump: {dump}");

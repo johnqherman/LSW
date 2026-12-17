@@ -79,14 +79,12 @@ pub fn sbom(path: &Path) -> Result<Value> {
     let toolchain = lock
         .as_ref()
         .map(|lock| format!("{} {}", lock.toolchain.provider, lock.toolchain.version));
-    let deps: Vec<(String, String, String)> = lock
-        .map(|lock| {
-            lock.dependencies
-                .into_iter()
-                .map(|(name, d)| (name, d.version, d.sha256))
-                .collect()
-        })
-        .unwrap_or_default();
+    let deps: Vec<(String, String, String)> = lock.map_or_default(|lock| {
+        lock.dependencies
+            .into_iter()
+            .map(|(name, d)| (name, d.version, d.sha256))
+            .collect()
+    });
 
     Ok(build_sbom(&name, &dlls, toolchain.as_deref(), &deps))
 }

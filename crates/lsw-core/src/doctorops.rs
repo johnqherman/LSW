@@ -440,6 +440,9 @@ mod tests {
         let hits = case_collisions(&names);
         assert_eq!(hits.len(), 1);
         assert!(hits[0].to_lowercase().contains("readme.md"));
-        assert!(case_collisions(&["a".to_owned(), "b".to_owned()]).is_empty());
+        assert_eq!(
+            case_collisions(&["a".to_owned(), "b".to_owned()]),
+            [] as [String; 0]
+        );
     }
 }

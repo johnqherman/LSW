@@ -303,7 +303,7 @@ fn e2e_msi_package_and_install_verify() {
     )
     .unwrap();
     assert!(verify.uninstall_clean);
-    assert!(!verify.files.is_empty());
+    assert_ne!(verify.files, [] as [String; 0]);
 }
 
 #[test]
