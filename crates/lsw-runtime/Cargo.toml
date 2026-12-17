@@ -2,6 +2,7 @@
 name = "lsw-runtime"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 description = "Windows runtime (Wine) provider for LSW."
 repository.workspace = true

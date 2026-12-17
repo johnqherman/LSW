@@ -6,7 +6,7 @@
 [![crates.io](https://img.shields.io/crates/v/lsw.svg)](https://crates.io/crates/lsw)
 [![docs](https://img.shields.io/badge/docs-johnqherman.github.io%2FLSW-teal.svg)](https://johnqherman.github.io/LSW/)
 [![license](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg)](#license)
-[![msrv](https://img.shields.io/badge/rustc-1.85+-blue.svg)](Cargo.toml)
+[![msrv](https://img.shields.io/badge/rustc-1.91+-blue.svg)](Cargo.toml)
 
 **Build, run, debug, and ship Windows software without leaving Linux.**
 

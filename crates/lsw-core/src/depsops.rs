@@ -324,7 +324,8 @@ pub(crate) fn locked_deps(
         .map(|(name, version)| {
             let sha256 =
                 crate::buildops::read_capped_string(&meta.join(format!("{name}.sha256")), 1024)
-                    .map_or_default(|s| s.trim().to_owned());
+                    .map(|s| s.trim().to_owned())
+                    .unwrap_or_default();
             (
                 name.clone(),
                 lsw_config::LockedDep {

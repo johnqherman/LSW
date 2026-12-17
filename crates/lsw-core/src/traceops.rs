@@ -254,7 +254,10 @@ fn parse_wine_trace(stderr: &str, filter: Option<&str>) -> ParsedTrace {
                 let base = *first_ts.get_or_insert(t);
                 t.saturating_sub(base)
             }
-            None => timeline.last().map_or_default(|e: &TraceEvent| e.at_ms),
+            None => timeline
+                .last()
+                .map(|e: &TraceEvent| e.at_ms)
+                .unwrap_or_default(),
         };
         timeline.push(TraceEvent {
             at_ms,

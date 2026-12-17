@@ -2,6 +2,7 @@
 name = "lsw-pe"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 description = "PE (Windows executable) detection and inspection for LSW."
 repository.workspace = true

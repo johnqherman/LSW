@@ -292,11 +292,12 @@ impl<'a> Adapter<'a> {
             .arguments
             .get("args")
             .and_then(|v| v.as_array())
-            .map_or_default(|a| {
+            .map(|a| {
                 a.iter()
                     .filter_map(|v| v.as_str().map(std::borrow::ToOwned::to_owned))
                     .collect()
-            });
+            })
+            .unwrap_or_default();
         let cwd = req
             .arguments
             .get("cwd")
@@ -306,7 +307,7 @@ impl<'a> Adapter<'a> {
             .arguments
             .get("env")
             .and_then(|v| v.as_object())
-            .map_or_default(|m| {
+            .map(|m| {
                 m.iter()
                     .filter_map(|(k, v)| {
                         if v.is_null() {
@@ -316,7 +317,8 @@ impl<'a> Adapter<'a> {
                         }
                     })
                     .collect()
-            });
+            })
+            .unwrap_or_default();
         let program = program.to_owned();
         match self.launch_backend(Path::new(&program), &args, cwd.as_deref(), &env) {
             Ok(()) => {
@@ -348,12 +350,13 @@ impl<'a> Adapter<'a> {
             .arguments
             .get("breakpoints")
             .and_then(|v| v.as_array())
-            .map_or_default(|a| {
+            .map(|a| {
                 a.iter()
                     .filter_map(|b| b.get("line").and_then(serde_json::Value::as_u64))
                     .take(MAX_BREAKPOINTS)
                     .collect()
-            });
+            })
+            .unwrap_or_default();
 
         self.clear_breakpoints_for(&source);
 

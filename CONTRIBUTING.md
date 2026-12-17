@@ -6,7 +6,7 @@ pull requests against `main`.
 ## Development setup
 
 To build and test LSW, you need only a stable Rust toolchain (see
-`rust-toolchain.toml`; the MSRV is 1.85). Wine, MinGW-w64, and the other
+`rust-toolchain.toml`; the MSRV is 1.91). Wine, MinGW-w64, and the other
 Windows tools are runtime dependencies of `lsw`. They are not build
 dependencies. Thus the test suite runs offline on a standard Linux
 installation.

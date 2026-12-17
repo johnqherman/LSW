@@ -56,13 +56,14 @@ jobs:
       - run: cargo build --workspace --release
 
   msrv:
-    name: msrv (1.85)
+    name: msrv (1.91)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.85.0
+      - uses: dtolnay/rust-toolchain@1.91.0
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build --workspace
+      # +1.91.0 overrides rust-toolchain.toml, which would otherwise pin this job to stable.
+      - run: cargo +1.91.0 build --workspace
 
   check-macos:
     name: check (macOS)

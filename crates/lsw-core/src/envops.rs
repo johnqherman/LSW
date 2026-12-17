@@ -411,7 +411,8 @@ static BACKUP_COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU
 fn backup_path(root: &Path) -> PathBuf {
     let name = root
         .file_name()
-        .map_or_default(|n| n.to_string_lossy().into_owned());
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
     let counter = BACKUP_COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -681,8 +682,9 @@ pub fn lockfile_for(env: &Environment, project: Option<&Project>) -> Result<Lock
     let tc = &env.manifest.toolchain;
     let rt = &env.manifest.runtime;
     let sysroot_fingerprint = fingerprint_sysroot(&tc.sysroot)?;
-    let dependencies =
-        project.map_or_default(|p| crate::depsops::locked_deps(p, env.manifest.target_arch));
+    let dependencies = project
+        .map(|p| crate::depsops::locked_deps(p, env.manifest.target_arch))
+        .unwrap_or_default();
     Ok(Lockfile {
         version: 1,
         environment_format: env.manifest.format,
